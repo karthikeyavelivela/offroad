@@ -1,0 +1,76 @@
+# Configuration file for Off-Road Segmentation Project
+
+# Dataset paths
+dataset:
+  root: "dataset"
+  train_images: "dataset/train/images"
+  train_masks: "dataset/train/masks"
+  val_images: "dataset/val/images"
+  val_masks: "dataset/val/masks"
+  test_images: "dataset/testImages/images"
+
+# Model configuration
+model:
+  name: "DeepLabV3+"
+  backbone: "resnet101"
+  num_classes: 10
+  pretrained: true
+
+# Training configuration
+training:
+  batch_size: 8
+  num_epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  optimizer: "Adam"
+  scheduler: "CosineAnnealingLR"
+  scheduler_params:
+    T_max: 50
+    eta_min: 0.00001
+
+# Loss configuration
+loss:
+  ce_weight: 0.5
+  dice_weight: 0.5
+  use_class_weights: true
+
+# Data augmentation
+augmentation:
+  image_size: [512, 512]
+  horizontal_flip: 0.5
+  vertical_flip: 0.3
+  rotation_limit: 30
+  shift_limit: 0.1
+  scale_limit: 0.2
+  brightness_limit: 0.2
+  contrast_limit: 0.2
+  blur_limit: 3
+  gaussian_noise: 0.1
+
+# Class mapping (raw pixel values to class IDs)
+classes:
+  100: "Trees"
+  200: "Lush Bushes"
+  300: "Dry Grass"
+  500: "Dry Bushes"
+  550: "Ground Clutter"
+  600: "Flowers"
+  700: "Logs"
+  800: "Rocks"
+  7100: "Landscape"
+  10000: "Sky"
+
+# Output configuration
+output:
+  dir: "outputs"
+  save_checkpoints: true
+  save_predictions: true
+  checkpoint_freq: 5
+  num_sample_predictions: 10
+
+# Device
+device: "cuda"  # "cuda" or "cpu"
+
+# Seed for reproducibility
+seed: 42
+
